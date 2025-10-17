@@ -76,11 +76,11 @@ public class Main {
 
         //veure canvis fets per l'heuristica
         
-        /*
+        
         System.out.println();
         printActions(agent.getActions());
         printInstrumentation(agent.getInstrumentation());
-        */
+        
 
         //calcula el temps que ha trigat el programa
         long estimatedTime = System.currentTimeMillis() - startTime;

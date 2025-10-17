@@ -26,12 +26,13 @@ class DistXCentre implements Comparable<DistXCentre> {
 public class GasolineraProbIABoard {
 
     //Atributs: 
-    public static int DIST_MAX = 640;
-    public static int NUM_VIATGES = 5;
-    public static int TAMANY_M = 100;
+    public static final int DIST_MAX = 640;
+    public static final int NUM_VIATGES = 5;
+    public static final int TAMANY_M = 100;
+    public static final int COST_KM = 2;
 
-    static Gasolineras gasolineras; // m
-    static CentrosDistribucion centrosdistrib; // n
+    static Gasolineras gasolineras;
+    static CentrosDistribucion centrosdistrib;
     public int ncamionsxcentre;
 
     public double earnings;
@@ -43,20 +44,18 @@ public class GasolineraProbIABoard {
     public GasolineraProbIABoard(GasolineraProbIABoard x) {
         gasolineras = x.gasolineras;
         centrosdistrib = x.centrosdistrib;
-        ncamionsxcentre = x.getNumCamionsXCentre();
-        earnings = x.getEarnings();
+        ncamionsxcentre = x.ncamionsxcentre;
+        earnings = x.earnings;
         solution = new ArrayList<>();
         for (CamionsDistribucio c : x.solution) {
             solution.add(c.copy());
         }
-        // copia superficial de peticions: l'estructura base es compartida en el dataset
         if (x.peticionsGasolineres != null) {
             peticionsGasolineres = new ArrayList<>(x.peticionsGasolineres.size());
             for (List<Integer> li : x.peticionsGasolineres) {
                 peticionsGasolineres.add(new ArrayList<>(li));
             }
         }
-        // buildPeticionsFromLib();
     }
 
     /* Explicació parametres;
@@ -88,42 +87,32 @@ public class GasolineraProbIABoard {
             buildPeticionsFromLib();
         }
 
-        final int S = 2 * NUM_VIATGES;
-
-        int truck = 0;     // camió actual (round-robin)
-        int placed = 0;    // comptador informatiu
-        int skipped = 0;   // peticions que no s'han pogut col·locar per DIST_MAX o falta d'espai
-
-        // Per cada gasolinera (ordre per índex)
-        for (int gi = 0; gi < gasolineras.size(); gi++) {
-            Gasolinera g = gasolineras.get(gi);
+        int truck = 0;
+        int placed = 0;
+        int skipped = 0;
+        for (int i = 0; i < gasolineras.size(); i++) {
+            Gasolinera g = gasolineras.get(i);
             int gx = g.getCoordX(), gy = g.getCoordY();
             int numPet = g.getPeticiones().size();
-
-            // Per cada petició d'aquesta gasolinera, col·loca una visita (gx,gy)
             for (int p = 0; p < numPet; p++) {
                 boolean colocada = false;
                 int intents = 0;
-
-                // prova a tots els camions
                 while (!colocada && intents < solution.size()) {
                     CamionsDistribucio c = solution.get(truck);
-
-                    // busca primer slot buit que respecti "no B sense A"
                     int slot = -1;
-                    for (int s = 0; s < S; s++) {
+                    for (int s = 0; s < 2 * NUM_VIATGES; s++) {
                         if (c.destinsx[s] != -1) {
                             continue;
                         }
                         if ((s % 2) == 1 && c.destinsx[s - 1] == -1) {
-                            continue; // no B sense A
+                            continue;
 
-                                                }slot = s;
+                        }
+                        slot = s;
                         break;
                     }
 
                     if (slot != -1) {
-                        // Prova de col·locar-hi la visita
                         c.destinsx[slot] = gx;
                         c.destinsy[slot] = gy;
                         recomputeTruck(c);
@@ -132,21 +121,18 @@ public class GasolineraProbIABoard {
                             colocada = true;
                             placed++;
                         } else {
-                            // Reverteix i prova el següent camió
                             c.destinsx[slot] = -1;
                             c.destinsy[slot] = -1;
                             recomputeTruck(c);
                         }
                     }
-
                     truck = (truck + 1) % solution.size();
                     intents++;
                 }
-
                 if (!colocada) {
-                    skipped++;  // no s'ha pogut col·locar enlloc
-
-                            }}
+                    skipped++;
+                }
+            }
         }
 
         calcEarnings();
@@ -158,17 +144,13 @@ public class GasolineraProbIABoard {
         if (peticionsGasolineres == null) {
             buildPeticionsFromLib();
         }
-
-        final int m = gasolineras.size();
-        final int n = centrosdistrib.size();
-
-        // Precalc: per a cada gasolinera i, centres ordenats per distància
-        List<List<DistXCentre>> dists = new ArrayList<>(m);
-        for (int i = 0; i < m; i++) {
+        // Calcula les distancies de cada gasolinera a cada centre i les ordena
+        List<List<DistXCentre>> dists = new ArrayList<>(gasolineras.size());
+        for (int i = 0; i < gasolineras.size(); i++) {
             Gasolinera g = gasolineras.get(i);
             int gx = g.getCoordX(), gy = g.getCoordY();
-            List<DistXCentre> fila = new ArrayList<>(n);
-            for (int j = 0; j < n; j++) {
+            List<DistXCentre> fila = new ArrayList<>(centrosdistrib.size());
+            for (int j = 0; j < centrosdistrib.size(); j++) {
                 int cx = centrosdistrib.get(j).getCoordX();
                 int cy = centrosdistrib.get(j).getCoordY();
                 fila.add(new DistXCentre(distanciaxy(gx, gy, cx, cy), j));
@@ -176,23 +158,18 @@ public class GasolineraProbIABoard {
             Collections.sort(fila);
             dists.add(fila);
         }
-        // Intentar col·locar TOTES les peticions (cada element = un dipòsit pendent)
-        for (int i = 0; i < m; i++) {
+        for (int i = 0; i < gasolineras.size(); i++) {
             Gasolinera g = gasolineras.get(i);
             int gx = g.getCoordX(), gy = g.getCoordY();
             List<Integer> petis = (i < peticionsGasolineres.size()) ? peticionsGasolineres.get(i) : Collections.emptyList();
-
             for (int p = 0; p < petis.size(); p++) {
                 boolean placed = false;
-                for (int l = 0; l < n && !placed; l++) {
+                for (int l = 0; l < centrosdistrib.size() && !placed; l++) {
                     int centre = dists.get(i).get(l).centre;
                     CamionsDistribucio c = solution.get(centre);
                     for (int slot = 0; slot < 2 * NUM_VIATGES && !placed; slot++) {
                         if (c.destinsx[slot] == -1) {
-                            // fem servir el teu operador; ell mateix aplica els comptes i el límit DIST_MAX
                             if (insert(centre, slot, gx, gy)) {
-                                // si vols “consumir” la petició perquè ha estat atesa avui:
-                                // petis.remove(p); p--;
                                 placed = true;
                             }
                         }
@@ -209,14 +186,12 @@ public class GasolineraProbIABoard {
     }
 
     public boolean swap(int indcamio1, int indcamio2, int inddesti1, int inddesti2) {
-        // Valida índexs
         if (indcamio1 < 0 || indcamio1 >= solution.size()
                 || indcamio2 < 0 || indcamio2 >= solution.size()) {
             return false;
         }
 
-        int S = 2 * NUM_VIATGES;
-        if (inddesti1 < 0 || inddesti1 >= S || inddesti2 < 0 || inddesti2 >= S) {
+        if (inddesti1 < 0 || inddesti1 >= 2 * NUM_VIATGES || inddesti2 < 0 || inddesti2 >= 2 * NUM_VIATGES) {
             return false;
         }
 
@@ -231,21 +206,16 @@ public class GasolineraProbIABoard {
         c2.destinsx[inddesti2] = x1;
         c2.destinsy[inddesti2] = y1;
 
-        // Invalida que un camio faci un viatge al segon desti sense tenir primer desti
+        // No permet inserir un segon desti ni no te un primer desti en el mateix viatge
         if (violatesPairInvariant(c1) || violatesPairInvariant(c2)) {
-            // revertir
             c1.destinsx[inddesti1] = x1;
             c1.destinsy[inddesti1] = y1;
             c2.destinsx[inddesti2] = x2;
             c2.destinsy[inddesti2] = y2;
             return false;
         }
-
-        // Recalcula distàncies
         recomputeTruck(c1);
         recomputeTruck(c2);
-
-        // Respecta límit de distància
         if (c1.dist_rec > DIST_MAX || c2.dist_rec > DIST_MAX) {
             // revertir
             c1.destinsx[inddesti1] = x1;
@@ -260,39 +230,27 @@ public class GasolineraProbIABoard {
     }
 
     public boolean insert(int indcamio, int indpos, int destix, int destiy) {
-        // Valida índexs i coordenades
-        if (indcamio < 0 || indcamio >= solution.size()) {
+        if (indcamio < 0 || indcamio >= solution.size() || indpos < 0 || indpos >= 2 * NUM_VIATGES
+                || destix < 0 || destiy < 0 || destix >= TAMANY_M || destiy >= TAMANY_M) {
             return false;
         }
-        int S = 2 * NUM_VIATGES;
-        if (indpos < 0 || indpos >= S) {
-            return false;
-        }
-        if (destix < 0 || destiy < 0 || destix >= TAMANY_M || destiy >= TAMANY_M) {
-            return false;
-        }
-
         CamionsDistribucio c = solution.get(indcamio);
 
-        // Slot ha d’estar buit
+        //Viatge buit
         if (c.destinsx[indpos] != -1) {
             return false;
         }
 
-        // Si és una B (índex imparell), exigeix que A existisca
+        // No permet inserir un segon desti ni no te un primer desti en el mateix viatge
         if ((indpos % 2) == 1) {
             int a = indpos - 1;
             if (c.destinsx[a] == -1) {
-                return false; // no posem B sense A
+                return false;
 
             }
         }
-
-        // Insereix
         c.destinsx[indpos] = destix;
         c.destinsy[indpos] = destiy;
-
-        // Recalcula i valida límit
         recomputeTruck(c);
         if (c.dist_rec > DIST_MAX) {
             // revertir
@@ -308,67 +266,96 @@ public class GasolineraProbIABoard {
         if (indcamio < 0 || indcamio >= solution.size()) {
             return false;
         }
-        int S = 2 * NUM_VIATGES;
-        if (indpos < 0 || indpos >= S) {
+        if (indpos < 0 || indpos >= 2 * NUM_VIATGES) {
             return false;
         }
 
         CamionsDistribucio c = solution.get(indcamio);
 
-        // Slot ja buit
+        // Viatge buit
         if (c.destinsx[indpos] == -1) {
             return false;
         }
 
-        // Si borrem A i B existeix, no ho permetem (per mantenir invarianta)
+        // No permet treure el primer desti d'un viatge si despres va a un altre lloc
         if ((indpos % 2) == 0) {
             int b = indpos + 1;
-            if (b < S && c.destinsx[b] != -1) {
+            if (c.destinsx[b] != -1) {
                 return false;
             }
         }
-
-        // Elimina i recalcula
-        int oldx = c.destinsx[indpos], oldy = c.destinsy[indpos];
+        int oldx = c.destinsx[indpos];
+        int oldy = c.destinsy[indpos];
         c.destinsx[indpos] = -1;
         c.destinsy[indpos] = -1;
-
         recomputeTruck(c);
-        // (no cal comprovar DIST_MAX, es una eliminació: la distància baixa o igual)
-
         return true;
     }
 
-// Recalcula la distància recorreguda d’un camió a partir dels slots actuals (O(10))
+    //calcula la distancia recorreguda del camio
     private void recomputeTruck(CamionsDistribucio c) {
+        // 1) Distància del camió (per viatges A/B)
         int dist = 0;
-        int ingressos = 0;
         for (int v = 0; v < NUM_VIATGES; v++) {
             int a = 2 * v, b = a + 1;
             int ax = c.destinsx[a], ay = c.destinsy[a];
             int bx = c.destinsx[b], by = c.destinsy[b];
 
-            if (ax == -1 && bx == -1) {
-                continue; // viatge buit
+            if (ax == -1 && bx == -1) { // no va enlloc
+                continue;
             }
-            if (ax != -1 && bx != -1) {
-                // base -> A -> B -> base
+            if (ax != -1 && bx != -1) {// anada, 2 destins i tornada
                 dist += distanciaxy(c.inix, c.iniy, ax, ay);
                 dist += distanciaxy(ax, ay, bx, by);
                 dist += distanciaxy(bx, by, c.inix, c.iniy);
-                ingressos += 2040;
-            } else if (ax != -1) {
-                // base -> A -> base
+            } else if (ax != -1) {// anada i tornada
                 dist += distanciaxy(c.inix, c.iniy, ax, ay);
                 dist += distanciaxy(ax, ay, c.inix, c.iniy);
-                ingressos += 1020;
             }
         }
+        int[] servedBefore = new int[gasolineras.size()];
+        for (CamionsDistribucio other : solution) {
+            if (other == c) {
+                continue;
+            }
+            for (int s = 0; s < other.destinsx.length; s++) {
+                int x = other.destinsx[s];
+                if (x == -1) {
+                    continue;
+                }
+                int y = other.destinsy[s];
+                int i = idxGasByXY(x, y);
+                if (i >= 0) {
+                    servedBefore[i]++;
+                }
+            }
+        }
+        int[] localCount = new int[gasolineras.size()];
+        double ingressos = 0.0;
+        for (int s = 0; s < c.destinsx.length; s++) {
+            int x = c.destinsx[s];
+            if (x == -1) {
+                continue;
+            }
+            int y = c.destinsy[s];
+
+            int i = idxGasByXY(x, y);
+            int index = servedBefore[i] + localCount[i];
+            List<Integer> diesList = gasolineras.get(i).getPeticiones();
+            if (index < diesList.size()) {
+                int dies = diesList.get(index);
+                double pct = (dies == 0) ? 1.02 : (100.0 - Math.pow(2, dies)) / 100.0;
+
+                ingressos += 1000.0 * pct;
+            }
+            localCount[i]++;
+        }
+
         c.dist_rec = dist;
-        c.earnings = ingressos - 2 * dist;
+        c.earnings = (int) Math.round(ingressos - COST_KM * dist);
     }
 
-// Comprova “no B sense A” a tots els viatges del camió
+    // Comprova que no te un segon desti sense anar enlloc en el primer desti del mateix viatge
     private boolean violatesPairInvariant(CamionsDistribucio c) {
         for (int v = 0; v < NUM_VIATGES; v++) {
             int a = 2 * v, b = a + 1;
@@ -380,39 +367,24 @@ public class GasolineraProbIABoard {
     }
 
     private void buildPeticionsFromLib() {
-        // Llista de llistes: per a cada gasolinera i, guardem una llista
-        // amb tantes entrades com peticions (valor = dies pendents)
         peticionsGasolineres = new ArrayList<>(gasolineras.size());
         for (int i = 0; i < gasolineras.size(); i++) {
             ArrayList<Integer> p = gasolineras.get(i).getPeticiones();
-            // fem una còpia per si després “consumim” peticions
             peticionsGasolineres.add(new ArrayList<>(p));
         }
     }
 
-// Cerca lineal: retorna "Gas#7" si (x,y) és la gasolinera 7, "Gas#[3,17]" si n'hi ha més d'una,
-// "no-gas" si no hi ha cap gasolinera en aquestes coordenades, i "—" per slots buits (-1).
     private String gasTagLinear(int x, int y) {
-        if (x < 0 || y < 0) {
-            return "—";
-        }
-        if (gasolineras == null) {
-            return "no-gas";
-        }
         ArrayList<Integer> ids = new ArrayList<>();
-        for (int i = 0; i < gasolineras.size(); i++) {
-            Gasolinera g = gasolineras.get(i);
-            if (g.getCoordX() == x && g.getCoordY() == y) {
-                ids.add(i);
-            }
-        }
+        ids.add(idxGasByXY(x, y));
+
         if (ids.isEmpty()) {
             return "no-gas";
         }
         return (ids.size() == 1) ? ("Gas#" + ids.get(0)) : ("Gas#" + ids.toString());
     }
 
-// Imprimeix la solució amb etiqueta de gasolinera per a cada parada (sense cap index auxiliar)
+    //Print de quin viatge fa cada camió amb la seva informacio
     public void printSolutionInfoVerboseWithGasLinear() {
         System.out.println("=========== ASSIGNACIONS (cerca lineal Gas#) ===========");
         if (solution == null) {
@@ -483,7 +455,7 @@ public class GasolineraProbIABoard {
                 + " | Camions/centre: " + ncamionsxcentre
                 + " | Peticions totals: " + totalPeticions());
 
-        // Centres
+        // Print dels centres de distribució
         System.out.println("-- Centres de distribució --");
         for (int c = 0; c < centrosdistrib.size(); c++) {
             int cx = centrosdistrib.get(c).getCoordX();
@@ -494,11 +466,11 @@ public class GasolineraProbIABoard {
                     c, cx, cy, firstTruck, lastTruck);
         }
 
-        // Gasolineres + peticions
+        // Print de les peticions de les gasolineres
         System.out.println("-- Gasolineres --");
         for (int i = 0; i < gasolineras.size(); i++) {
             IA.Gasolina.Gasolinera g = gasolineras.get(i);
-            ArrayList<Integer> p = g.getPeticiones(); // dies: 0..3
+            ArrayList<Integer> p = g.getPeticiones();
             System.out.printf("Gas #%d: (%d,%d) | #peticions=%d | dies=%s%n",
                     i, g.getCoordX(), g.getCoordY(), p.size(), p.toString());
         }
@@ -508,46 +480,99 @@ public class GasolineraProbIABoard {
     public void calcEarnings() {
         double ingressos = 0.0;
         double cost = 0.0;
+        List<List<Integer>> petDies = new ArrayList<>(gasolineras.size());
+        for (int i = 0; i < gasolineras.size(); i++) {
+            petDies.add(new ArrayList<>(gasolineras.get(i).getPeticiones()));
+        }
+        int[] used = new int[gasolineras.size()];
         for (CamionsDistribucio c : solution) {
-            // cost per km:
-            cost += 2.0 * c.dist_rec;
-            // ingressos per cada slot servit
+            cost += COST_KM * c.dist_rec;
+
             for (int s = 0; s < c.destinsx.length; s++) {
-                if (c.destinsx[s] != -1) {
-                    int dies = 0; // falta posar
-                    double pct = (dies == 0) ? 1.02 : (1.0 - 0.02 * dies);
-                    ingressos += 1000.0 * pct;
+                int x = c.destinsx[s];
+                if (x == -1) {
+                    continue;
                 }
+                int y = c.destinsy[s];
+                int i = idxGasByXY(x, y);
+                int idx = used[i];
+                List<Integer> diesList = petDies.get(i);
+
+                int dies = diesList.get(idx);
+                used[i] = idx + 1;
+
+                double pct = (dies == 0) ? 1.02 : (1.0 - 0.02 * dies);
+
+                ingressos += 1000.0 * pct;
             }
         }
+
         earnings = ingressos - cost;
     }
 
-    public boolean is_goal() { // falta completar
+    public boolean is_goal() {
         return (false);
     }
 
+    public double heuristic2() {
+
+        // Conta quantes peticions de cada gasolinera ja estan assignades a la solucio
+        int[] served = new int[gasolineras.size()];
+        for (int i = 0; i < solution.size(); i++) {
+            CamionsDistribucio c = solution.get(i);
+            for (int s = 0; s < 2 * NUM_VIATGES; s++) {
+                int x = c.destinsx[s], y = c.destinsy[s];
+                if (x == -1) {
+                    continue;
+                }
+                int id = idxGasByXY(x, y);
+                if (id >= 0) {
+                    served[id]++;
+                }
+            }
+        }
+
+        double totalLoss = 0.0;
+
+        for (int i = 0; i < gasolineras.size(); i++) {
+            ArrayList<Integer> dies = new ArrayList<>(gasolineras.get(i).getPeticiones());
+            dies.sort((a, b) -> Integer.compare(b, a));
+            int used = Math.min(served[i], dies.size());
+            for (int k = 0; k < used; k++) {
+                dies.remove(0);
+            }
+
+            // calcula la diferencia que es perd deixant la peticio sense atendre 1 dia més
+            for (int d : dies) {
+                if (d == 0) {
+                    totalLoss += 40.0;
+                } else {
+                    totalLoss += 10.0 * (1 << d);
+
+                }
+            }
+        }
+        return totalLoss;
+    }
+
+    // retorna l'índex de gasolinera per coordenades 
+    private static int idxGasByXY(int x, int y) {
+        for (int i = 0; i < gasolineras.size(); i++) {
+            Gasolinera g = gasolineras.get(i);
+            if (g.getCoordX() == x && g.getCoordY() == y) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     public double heuristic() {
+        //return heuristic2();
         int e = 0;
         for (CamionsDistribucio c : solution) {
             e += c.earnings;
         }
         return -e;
-    }
-
-    public double getEarnings() {
-        return earnings;
-    }
-
-    public int getNumCamionsXCentre() {
-        return ncamionsxcentre;
-    }
-
-    public void printSolutionInfo() {
-        for (int i = 0; i < solution.size(); i++) {
-            CamionsDistribucio c = solution.get(i);
-            System.out.println("Camio " + i + ":  dist=" + c.dist_rec);
-        }
     }
 
 }
