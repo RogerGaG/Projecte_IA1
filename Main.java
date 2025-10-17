@@ -41,9 +41,9 @@ public class Main {
 
         //Configuracio inicial 
         int gasolineres = 100;
-        int centresdistrib = 8;
+        int centresdistrib = 10;
         int seed = 1234;
-        int ncamionsxentre = 4;
+        int ncamionsxentre = 1;
 
 
         int DIST_MAX = 640;
@@ -51,16 +51,17 @@ public class Main {
 
         GasolineraProbIABoard board = new GasolineraProbIABoard(gasolineres, centresdistrib, ncamionsxentre, seed);
 
+        //utilitzar estat inicial bo o aleatori
         board.genSolIniOrdenada();
+        //board.genSolIniPerIndex();
+
                 Problem p = new Problem(board,
                 new GasolineraProbIASuccesorFunction(),
                 new GasolineraProbIAGoalTest(),
                 new GasolineraProbIAHeuristicFunction());
-        
-        
+
         System.out.println("Heuristica inicial = " + (-board.heuristic()));
         
-
         Search alg = new HillClimbingSearch();
 
         SearchAgent agent = new SearchAgent(p, alg);
@@ -73,20 +74,17 @@ public class Main {
         System.out.println("Heuristica final = " + (-finalState.heuristic()));
 
 
-        // We print the results of the search
-        /*System.out.println();
+        //veure canvis fets per l'heuristica
+        
+        /*
+        System.out.println();
         printActions(agent.getActions());
         printInstrumentation(agent.getInstrumentation());
+        */
 
-        // You can access also to the goal state using the
-
-        System.out.println(alg.getGoalState());*/
-        // method getGoalState of class Search
-
+        //calcula el temps que ha trigat el programa
         long estimatedTime = System.currentTimeMillis() - startTime;
         System.out.println("Completado en: " + estimatedTime + " milisegundos");
-
-      //  System.out.println("Numero de asignados: " + ((GasolineraProbIABoard) alg.getGoalState()).getAssig());
     
     }
 

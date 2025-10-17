@@ -9,7 +9,7 @@ import java.util.List;
 
 public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
 
-    // Puja-ho si vols explorar més veïns
+    // Numero de estats succesors que genera per trobar millors solucions
     private static final int MAX_SUCC = 1000000;
 
     @Override
