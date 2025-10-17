@@ -40,7 +40,7 @@ public class Main {
         long startTime = System.currentTimeMillis();
 
         //Configuracio inicial 
-        int gasolineres = 20;
+        int gasolineres = 0;
         int centresdistrib = 4;
         int seed = 1234;
         int ncamionsxentre = 1;
@@ -56,13 +56,22 @@ public class Main {
                 new GasolineraProbIASuccesorFunction(),
                 new GasolineraProbIAGoalTest(),
                 new GasolineraProbIAHeuristicFunction());
+        
+        
+        System.out.println("Heuristica inicial = " + (-board.heuristic()));
+        
 
         Search alg = new HillClimbingSearch();
 
         SearchAgent agent = new SearchAgent(p, alg);
 
-        //veure la solucio        
-        board.printSolutionInfoVerboseWithGasLinear();
+
+        //veure la solució 
+        GasolineraProbIABoard finalState = (GasolineraProbIABoard) alg.getGoalState(); 
+        System.out.println("\n=== ESTADO FINAL ==="); 
+        finalState.printSolutionInfoVerboseWithGasLinear();
+        System.out.println("Heuristica final = " + (-finalState.heuristic()));
+
 
         // We print the results of the search
         /*System.out.println();

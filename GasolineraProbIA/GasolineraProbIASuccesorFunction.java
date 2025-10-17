@@ -10,7 +10,7 @@ import java.util.List;
 public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
 
     // Puja-ho si vols explorar més veïns
-    private static final int MAX_SUCC = 3000;
+    private static final int MAX_SUCC = 1000000;
 
     @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -51,6 +51,9 @@ public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
                         GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                         if (nb.swap(j, i, sB, pairA)) { // swap amb buit (el teu swap ja ho permet)
                             succ.add(new Successor("coalesce " + j + ":" + sB + " -> " + i + ":" + pairA, nb));
+                            //Successor last = succ.get(succ.size() - 1); 
+                            //GasolineraProbIABoard tmp = (GasolineraProbIABoard) last.getState(); 
+                            //System.out.println("Aádido sucesor: " + last.getAction() + " heuristica = " + tmp.heuristic());
                             if (succ.size() >= MAX_SUCC) return succ;
                         }
                     }
@@ -87,6 +90,9 @@ public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
                         GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                         if (nb.swap(i, j, s, d)) {
                             succ.add(new Successor("move-nearest " + i + ":" + s + " -> " + j + ":" + d, nb));
+                            //Successor last = succ.get(succ.size() - 1); 
+                            //GasolineraProbIABoard tmp = (GasolineraProbIABoard) last.getState(); 
+                            //System.out.println("Aádido sucesor: " + last.getAction() + " heuristica = " + tmp.heuristic());
                             if (succ.size() >= MAX_SUCC) return succ;
                         }
                     }
@@ -109,6 +115,9 @@ public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
                         GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                         if (nb.swap(i, j, a, c)) {
                             succ.add(new Successor("swap " + i + ":" + a + " <-> " + j + ":" + c, nb));
+                            //Successor last = succ.get(succ.size() - 1); 
+                            //GasolineraProbIABoard tmp = (GasolineraProbIABoard) last.getState(); 
+                            //System.out.println("Aádido sucesor: " + last.getAction() + " heuristica = " + tmp.heuristic());
                             if (succ.size() >= MAX_SUCC) return succ;
                         }
                     }
@@ -123,6 +132,9 @@ public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
                 GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                 if (nb.swap(i, i, a, a + 1)) {
                     succ.add(new Successor("neutral " + i + ":" + a + "<->" + i + ":" + (a + 1), nb));
+                    //Successor last = succ.get(succ.size() - 1); 
+                    //GasolineraProbIABoard tmp = (GasolineraProbIABoard) last.getState(); 
+                    //System.out.println("Aádido sucesor: " + last.getAction() + " heuristica = " + tmp.heuristic());
                     break outer;
                 }
             }

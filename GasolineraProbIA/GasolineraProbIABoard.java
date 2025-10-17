@@ -56,7 +56,7 @@ public class GasolineraProbIABoard {
                 peticionsGasolineres.add(new ArrayList<>(li));
             }
         }
-        buildPeticionsFromLib();
+        // buildPeticionsFromLib();
     }
 
     /* Explicació parametres;
@@ -471,7 +471,7 @@ public class GasolineraProbIABoard {
     }
 
     public boolean is_goal() { // falta completar
-        return (true);
+        return (false);
     }
 
     public double heuristic() {
