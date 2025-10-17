@@ -40,10 +40,10 @@ public class Main {
         long startTime = System.currentTimeMillis();
 
         //Configuracio inicial 
-        int gasolineres = 0;
-        int centresdistrib = 4;
+        int gasolineres = 100;
+        int centresdistrib = 8;
         int seed = 1234;
-        int ncamionsxentre = 1;
+        int ncamionsxentre = 4;
 
 
         int DIST_MAX = 640;

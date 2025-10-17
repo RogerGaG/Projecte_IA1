@@ -82,8 +82,7 @@ public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
                 if (bestC == -1) continue;
 
                 // prova moure a qualsevol camió d'aquest centre, a qualsevol slot BUIT
-                for (int k = 0; k < K; k++) {
-                    int j = bestC * K + k;
+                    int j = bestC;
                     for (int d = 0; d < S; d++) {
                         if (b.solution.get(j).destinsx[d] != -1) continue;
 
@@ -96,7 +95,7 @@ public class GasolineraProbIASuccesorFunction implements SuccessorFunction {
                             if (succ.size() >= MAX_SUCC) return succ;
                         }
                     }
-                }
+                
             }
         }
 

@@ -70,15 +70,12 @@ public class GasolineraProbIABoard {
         centrosdistrib = new CentrosDistribucion(centresdistrib, ncamionsxentre, seed);
         this.ncamionsxcentre = ncamionsxentre;
         this.earnings = 0;
-        this.solution = new ArrayList<>(centrosdistrib.size() * ncamionsxcentre);
+        this.solution = new ArrayList<>(centrosdistrib.size());
 
         for (int i = 0; i < centrosdistrib.size(); i++) {
             int inix = centrosdistrib.get(i).getCoordX();
             int iniy = centrosdistrib.get(i).getCoordY();
-
-            for (int k = 0; k < ncamionsxcentre; k++) {
-                solution.add(new CamionsDistribucio(inix, iniy));
-            }
+            solution.add(new CamionsDistribucio(inix, iniy));
         }
         buildPeticionsFromLib();
         printInstanceInfo();
@@ -106,7 +103,6 @@ public class GasolineraProbIABoard {
             Collections.sort(fila);
             dists.add(fila);
         }
-
         // Intentar col·locar TOTES les peticions (cada element = un dipòsit pendent)
         for (int i = 0; i < m; i++) {
             Gasolinera g = gasolineras.get(i);
@@ -117,16 +113,14 @@ public class GasolineraProbIABoard {
                 boolean placed = false;
                 for (int l = 0; l < n && !placed; l++) {
                     int centre = dists.get(i).get(l).centre;
-                    for (int k = 0; k < ncamionsxcentre && !placed; k++) {
-                        CamionsDistribucio c = solution.get(centre * ncamionsxcentre + k);
-                        for (int slot = 0; slot < 2 * NUM_VIATGES && !placed; slot++) {
-                            if (c.destinsx[slot] == -1) {
-                                // fem servir el teu operador; ell mateix aplica els comptes i el límit DIST_MAX
-                                if (insert(centre * ncamionsxcentre + k, slot, gx, gy)) {
-                                    // si vols “consumir” la petició perquè ha estat atesa avui:
-                                    // petis.remove(p); p--;
-                                    placed = true;
-                                }
+                    CamionsDistribucio c = solution.get(centre);
+                    for (int slot = 0; slot < 2 * NUM_VIATGES && !placed; slot++) {
+                        if (c.destinsx[slot] == -1) {
+                            // fem servir el teu operador; ell mateix aplica els comptes i el límit DIST_MAX
+                            if (insert(centre, slot, gx, gy)) {
+                                // si vols “consumir” la petició perquè ha estat atesa avui:
+                                // petis.remove(p); p--;
+                                placed = true;
                             }
                         }
                     }
