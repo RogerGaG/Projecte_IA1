@@ -20,6 +20,7 @@ public class CamionsDistribucio {
     
     public Integer[] destinsx;
     public Integer[] destinsy;
+    public Integer[] dies;
     public int earnings;
     public int dist_rec;
     public int inix;
@@ -35,6 +36,8 @@ public class CamionsDistribucio {
         Arrays.fill(this.destinsx, -1);
         this.destinsy = new Integer[2 * GasolineraProbIABoard.NUM_VIATGES];
         Arrays.fill(this.destinsy, -1);
+        this.dies = new Integer[2 * GasolineraProbIABoard.NUM_VIATGES];
+        Arrays.fill(this.dies, -1);
 
          
     }
@@ -45,6 +48,7 @@ public class CamionsDistribucio {
         c.dist_rec = this.dist_rec;
         c.destinsx = Arrays.copyOf(this.destinsx, GasolineraProbIABoard.NUM_VIATGES * 2);
         c.destinsy = Arrays.copyOf(this.destinsy, GasolineraProbIABoard.NUM_VIATGES * 2);
+        c.dies = Arrays.copyOf(this.dies, GasolineraProbIABoard.NUM_VIATGES * 2);
         return c;
     }
 }

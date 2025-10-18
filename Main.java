@@ -10,7 +10,8 @@ import IA.Gasolina.Gasolinera;
 import GasolineraProbIA.GasolineraProbIABoard;
 import GasolineraProbIA.GasolineraProbIAGoalTest;
 import GasolineraProbIA.GasolineraProbIAHeuristicFunction;
-import GasolineraProbIA.GasolineraProbIASuccesorFunction;
+import GasolineraProbIA.GasolineraProbIASuccesorFunctionHC;
+import GasolineraProbIA.GasolineraProbIASuccesorFunctionSA;
 
 import aima.search.framework.GraphSearch;
 import aima.search.framework.Problem;
@@ -29,14 +30,6 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        // Algoritmos
-        printHillClimbing();
-        // printSimulatedAnnealing();
-
-    }
-
-    private static void printHillClimbing() throws Exception {
-
         long startTime = System.currentTimeMillis();
 
         //Configuracio inicial 
@@ -45,9 +38,7 @@ public class Main {
         int seed = 1234;
         int ncamionsxentre = 1;
 
-
         int DIST_MAX = 640;
-
 
         GasolineraProbIABoard board = new GasolineraProbIABoard(gasolineres, centresdistrib, ncamionsxentre, seed);
 
@@ -55,37 +46,40 @@ public class Main {
         board.genSolIniOrdenada();
         //board.genSolIniPerIndex();
 
-                Problem p = new Problem(board,
-                new GasolineraProbIASuccesorFunction(),
+        Problem p = new Problem(board,
+                new GasolineraProbIASuccesorFunctionHC(),
                 new GasolineraProbIAGoalTest(),
                 new GasolineraProbIAHeuristicFunction());
 
-        System.out.println("Heuristica inicial = " + (-board.heuristic()));
-        
+        /*Problem p = new Problem(board,
+                new GasolineraProbIASuccesorFunctionSA(),
+                new GasolineraProbIAGoalTest(),
+                new GasolineraProbIAHeuristicFunction());*/
+
+        double iniheuristica = board.heuristic();
+        System.out.println("Heuristica inicial = " + (-iniheuristica));
+
         Search alg = new HillClimbingSearch();
 
         SearchAgent agent = new SearchAgent(p, alg);
 
-
         //veure la solució 
-        GasolineraProbIABoard finalState = (GasolineraProbIABoard) alg.getGoalState(); 
-        System.out.println("\n=== ESTADO FINAL ==="); 
+        GasolineraProbIABoard finalState = (GasolineraProbIABoard) alg.getGoalState();
+        System.out.println("\n=== ESTADO FINAL ===");
         finalState.printSolutionInfoVerboseWithGasLinear();
-        System.out.println("Heuristica final = " + (-finalState.heuristic()));
-
+        double finheuristica = finalState.heuristic();
+        System.out.println("Heuristica final = " + (-finheuristica));
 
         //veure canvis fets per l'heuristica
-        
-        
-        System.out.println();
         printActions(agent.getActions());
         printInstrumentation(agent.getInstrumentation());
-        
 
         //calcula el temps que ha trigat el programa
         long estimatedTime = System.currentTimeMillis() - startTime;
         System.out.println("Completado en: " + estimatedTime + " milisegundos");
-    
+        System.out.println("Heuristica inicial = " + (-iniheuristica));
+        System.out.println("Heuristica final = " + (-finheuristica));
+        System.out.println("Benefici de l'heuristica = " + (-finheuristica + iniheuristica));
     }
 
     private static void printInstrumentation(Properties properties) {
