@@ -78,7 +78,7 @@ public class GasolineraProbIABoard {
             solution.add(new CamionsDistribucio(inix, iniy));
         }
         buildPeticionsFromLib();
-        printInstanceInfo();
+        //printInstanceInfo();
     }
 
     //solució dolenta però serveix per generar un estat inicial rapid 
@@ -137,7 +137,7 @@ public class GasolineraProbIABoard {
                 }
             }
         }
-        printSolutionInfoVerboseWithGasLinear();
+        //printSolutionInfoVerboseWithGasLinear();
     }
 
     public void genSolIniOrdenada() {
@@ -178,7 +178,7 @@ public class GasolineraProbIABoard {
                 }
             }
         }
-        printSolutionInfoVerboseWithGasLinear();
+        //printSolutionInfoVerboseWithGasLinear();
     }
 
     public static int distanciaxy(int x1, int y1, int x2, int y2) {
@@ -530,7 +530,7 @@ public class GasolineraProbIABoard {
         } else if (heuristictype == 2) {
             return SumValorDies();
         } else if (heuristictype == 3) {
-            return SumValorDies()-SumBeneficisCamions();
+            return SumValorDies() - SumBeneficisCamions();
         }
         return 0;
     }

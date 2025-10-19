@@ -18,9 +18,9 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
 
         final int camions = b.solution.size();
         final int numdestins = GasolineraProbIABoard.NUM_VIATGES * 2;
+
         // provem canviant d'ordre gasolineres del mateix camio
-        
-        /*for (int i = 0; i < camions; i++) {
+        for (int i = 0; i < camions; i++) {
             CamionsDistribucio ci = b.solution.get(i);
             for (int a = 0; a < numdestins; a++) {
                 int x = ci.destinsx[a];
@@ -38,24 +38,27 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
                     }
                 }
             }
+
         }
 
         // provem canviant la gasolinera d'un camio amb la d'un altre camio
-        for (int i = 0; i < camions; i++) {
-            CamionsDistribucio ci = b.solution.get(i);
-            for (int a = 0; a < numdestins; a++) {
-                int x = ci.destinsx[a];
-                if (x != -1) {
-                    for (int j = 0; j < camions; j++) {
-                        if (j != i) {
-                            CamionsDistribucio cj = b.solution.get(j);
-                            for (int d = 0; d < numdestins; d++) {
-                                if (cj.destinsx[d] == -1) {
-                                    GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
-                                    if (nb.swap(i, j, a, d)) {
-                                        succ.add(new Successor("swap_en_diferent_camio " + i + ":" + a + " -> " + j + ":" + d, nb));
-                                        if (succ.size() >= MAX_SUCC) {
-                                            return succ;
+        /* 
+            for (int i = 0; i < camions; i++) {
+                CamionsDistribucio ci = b.solution.get(i);
+                for (int a = 0; a < numdestins; a++) {
+                    int x = ci.destinsx[a];
+                    if (x != -1) {
+                        for (int j = 0; j < camions; j++) {
+                            if (j != i) {
+                                CamionsDistribucio cj = b.solution.get(j);
+                                for (int d = 0; d < numdestins; d++) {
+                                    if (cj.destinsx[d] == -1) {
+                                        GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
+                                        if (nb.swap(i, j, a, d)) {
+                                            succ.add(new Successor("swap_en_diferent_camio " + i + ":" + a + " -> " + j + ":" + d, nb));
+                                            if (succ.size() >= MAX_SUCC) {
+                                                return succ;
+                                            }
                                         }
                                     }
                                 }
@@ -65,7 +68,6 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
                 }
             }
         }*/
-
         //guardem peticions de gasolineres no realitzades
         final int m = GasolineraProbIABoard.gasolineras.size();
         List<List<Integer>> peticionsGasolineres = new ArrayList<>(m);
@@ -140,6 +142,7 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
                     }
                 }
             }
+
         }
 
         //provem fent més swaps entre camions quan tenen destins buits
@@ -162,6 +165,7 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
                     }
                 }
             }
+
         }
         return succ;
     }

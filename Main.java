@@ -30,7 +30,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        long startTime = System.currentTimeMillis();
+
 
         //Configuracio inicial 
         int gasolineres = 100;
@@ -40,46 +40,84 @@ public class Main {
 
         int DIST_MAX = 640;
 
-        GasolineraProbIABoard board = new GasolineraProbIABoard(gasolineres, centresdistrib, ncamionsxentre, seed);
+        int iterations = 10;
+        double[][] heuristicainicialv = new double[10][10];
+        double[][] heuristicafinalv = new double[10][10];
+        long[][] timev = new long[10][10];
+        int[] seedsv = {1234, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 
-        //utilitzar estat inicial bo o aleatori
-        board.genSolIniOrdenada();
-        //board.genSolIniPerIndex();
+        for (int i = 0; i < iterations; i++) {
+            centresdistrib = 10;
+            seed = seedsv[i];
+            for(int j = 0; j < iterations; j++)
+            {
 
-        Problem p = new Problem(board,
-                new GasolineraProbIASuccesorFunctionHC(),
-                new GasolineraProbIAGoalTest(),
-                new GasolineraProbIAHeuristicFunction());
+        long startTime = System.currentTimeMillis();
+            GasolineraProbIABoard board = new GasolineraProbIABoard(gasolineres, centresdistrib, ncamionsxentre, seed);
 
-        /*Problem p = new Problem(board,
+            board.genSolIniOrdenada();
+            //board.genSolIniPerIndex();
+
+            double iniheuristica = board.heuristic();
+            //System.out.println("Heuristica inicial = " + (-iniheuristica));
+
+            Problem p = new Problem(board,
+                    new GasolineraProbIASuccesorFunctionHC(),
+                    new GasolineraProbIAGoalTest(),
+                    new GasolineraProbIAHeuristicFunction());
+
+            /*Problem p = new Problem(board,93720
                 new GasolineraProbIASuccesorFunctionSA(),
                 new GasolineraProbIAGoalTest(),
                 new GasolineraProbIAHeuristicFunction());*/
 
-        double iniheuristica = board.heuristic();
-        System.out.println("Heuristica inicial = " + (-iniheuristica));
 
-        Search alg = new HillClimbingSearch();
+            Search alg = new HillClimbingSearch();
 
-        SearchAgent agent = new SearchAgent(p, alg);
+            SearchAgent agent = new SearchAgent(p, alg);
 
-        //veure la solució 
-        GasolineraProbIABoard finalState = (GasolineraProbIABoard) alg.getGoalState();
-        System.out.println("\n=== ESTADO FINAL ===");
-        finalState.printSolutionInfoVerboseWithGasLinear();
-        double finheuristica = finalState.heuristic();
-        System.out.println("Heuristica final = " + (-finheuristica));
+            //veure la solució 
+            GasolineraProbIABoard finalState = (GasolineraProbIABoard) alg.getGoalState();
+            //System.out.println("\n=== ESTADO FINAL ===");
+            //finalState.printSolutionInfoVerboseWithGasLinear();
+            double finheuristica = finalState.heuristic();
+            //System.out.println("Heuristica final = " + (-finheuristica));
 
-        //veure canvis fets per l'heuristica
-        printActions(agent.getActions());
-        printInstrumentation(agent.getInstrumentation());
+            //veure canvis fets per l'heuristica
+            /*
+            printActions(agent.getActions());
+            printInstrumentation(agent.getInstrumentation());
+             
+            //calcula el temps que ha trigat el programa
+            */
+            long estimatedTime = System.currentTimeMillis() - startTime;
+            
+            /*System.out.println("Completado en: " + estimatedTime + " milisegundos");
+            System.out.println("Heuristica inicial = " + (-iniheuristica));
+            System.out.println("Heuristica final = " + (-finheuristica));
+            System.out.println("Benefici de l'heuristica = " + (-finheuristica + iniheuristica));*/
 
-        //calcula el temps que ha trigat el programa
-        long estimatedTime = System.currentTimeMillis() - startTime;
-        System.out.println("Completado en: " + estimatedTime + " milisegundos");
-        System.out.println("Heuristica inicial = " + (-iniheuristica));
-        System.out.println("Heuristica final = " + (-finheuristica));
-        System.out.println("Benefici de l'heuristica = " + (-finheuristica + iniheuristica));
+            //heuristicainicialv[i][j] = -iniheuristica;
+            heuristicafinalv[i][j] = -finheuristica;
+            timev[i][j] = estimatedTime;
+            centresdistrib+= 10;
+            }
+        }
+            
+        
+        for (int i = 0; i < iterations; i++) {
+            System.out.println("Temps amb centresdistrib = "+ (10 +(i* 10)));
+            for(int j = 0; j < iterations; j++)
+            {
+
+            //System.out.println("Heuristica inicial = " + heuristicainicialv[i]);
+            //System.out.println("Heuristica final = " + heuristicafinalv[i][j]);
+            //System.out.println("Temps = " + timev[i]);*/
+            System.out.println(timev[i][j]);
+            }
+            
+        }
+
     }
 
     private static void printInstrumentation(Properties properties) {
