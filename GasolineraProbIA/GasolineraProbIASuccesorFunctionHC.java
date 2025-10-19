@@ -19,7 +19,8 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
         final int camions = b.solution.size();
         final int numdestins = GasolineraProbIABoard.NUM_VIATGES * 2;
         // provem canviant d'ordre gasolineres del mateix camio
-        for (int i = 0; i < camions; i++) {
+        
+        /*for (int i = 0; i < camions; i++) {
             CamionsDistribucio ci = b.solution.get(i);
             for (int a = 0; a < numdestins; a++) {
                 int x = ci.destinsx[a];
@@ -63,7 +64,7 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
                     }
                 }
             }
-        }
+        }*/
 
         //guardem peticions de gasolineres no realitzades
         final int m = GasolineraProbIABoard.gasolineras.size();
