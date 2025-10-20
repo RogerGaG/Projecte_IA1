@@ -142,7 +142,6 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
                     }
                 }
             }
-
         }
 
         //provem fent més swaps entre camions quan tenen destins buits

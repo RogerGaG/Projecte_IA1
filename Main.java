@@ -3,15 +3,8 @@
 //java -cp ".;AIMA.jar;Gasolina.jar;.\GasolineraProbIA;." Main
 
 // per veure exemple anar a a https://github.com/oriolmirolf/FIB-IA/tree/main/Practica1
-import IA.Gasolina.CentrosDistribucion;
-import IA.Gasolina.Gasolineras;
-import IA.Gasolina.Distribucion;
-import IA.Gasolina.Gasolinera;
-import GasolineraProbIA.GasolineraProbIABoard;
-import GasolineraProbIA.GasolineraProbIAGoalTest;
-import GasolineraProbIA.GasolineraProbIAHeuristicFunction;
-import GasolineraProbIA.GasolineraProbIASuccesorFunctionHC;
-import GasolineraProbIA.GasolineraProbIASuccesorFunctionSA;
+import IA.Gasolina.*;
+import GasolineraProbIA.*;
 
 import aima.search.framework.GraphSearch;
 import aima.search.framework.Problem;
@@ -46,6 +39,10 @@ public class Main {
         long[][] timev = new long[10][10];
         int[] seedsv = {1234, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 
+        //true  => farem servir SA com a algorisme
+        //false => farem servir HC com a algorisme
+        boolean useSimAnne = false; 
+
         for (int i = 0; i < iterations; i++) {
             centresdistrib = 10;
             seed = seedsv[i];
@@ -59,21 +56,27 @@ public class Main {
             //board.genSolIniPerIndex();
 
             double iniheuristica = board.heuristic();
-            //System.out.println("Heuristica inicial = " + (-iniheuristica));
-
-            Problem p = new Problem(board,
-                    new GasolineraProbIASuccesorFunctionHC(),
-                    new GasolineraProbIAGoalTest(),
-                    new GasolineraProbIAHeuristicFunction());
-
-            /*Problem p = new Problem(board,93720
+            System.out.println("Heuristica inicial = " + (-iniheuristica));
+            
+            Problem p;
+            Search alg;
+            if (useSimAnne) {
+                p = new Problem(board,
                 new GasolineraProbIASuccesorFunctionSA(),
                 new GasolineraProbIAGoalTest(),
-                new GasolineraProbIAHeuristicFunction());*/
+                new GasolineraProbIAHeuristicFunction());
+                alg = new HillClimbingSearch();
+            }
+            else {
+                p = new Problem(board,
+                new GasolineraProbIASuccesorFunctionHC(),
+                new GasolineraProbIAGoalTest(),
+                new GasolineraProbIAHeuristicFunction()); 
+                //                                 iter , bjT  Tin lbd
+                alg = new SimulatedAnnealingSearch(10000, 100, 50, 1);
+            }
 
-
-            Search alg = new HillClimbingSearch();
-
+            
             SearchAgent agent = new SearchAgent(p, alg);
 
             //veure la solució 
@@ -81,7 +84,7 @@ public class Main {
             //System.out.println("\n=== ESTADO FINAL ===");
             //finalState.printSolutionInfoVerboseWithGasLinear();
             double finheuristica = finalState.heuristic();
-            //System.out.println("Heuristica final = " + (-finheuristica));
+            System.out.println("Heuristica final = " + (-finheuristica));
 
             //veure canvis fets per l'heuristica
             /*
