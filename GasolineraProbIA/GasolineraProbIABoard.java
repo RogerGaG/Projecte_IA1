@@ -26,11 +26,11 @@ class DistXCentre implements Comparable<DistXCentre> {
 public class GasolineraProbIABoard {
 
     //Atributs: 
-    public static  int DIST_MAX = 640;
+    public static int DIST_MAX = 640;
     public static final int NUM_VIATGES = 5;
     public static final int TAMANY_M = 100;
-    public static final int COST_KM = 2;
-    public static final int heuristictype = 3; //1 es ignorar els dies, 2 es nomes tenir en compte els seguents dies, 3 es la combinacio
+    public static int COST_KM = 2;
+    public static final int heuristictype = 1; //1 es ignorar els dies, 2 es nomes tenir en compte els seguents dies, 3 es la combinacio
 
     static Gasolineras gasolineras;
     static CentrosDistribucion centrosdistrib;
@@ -81,9 +81,12 @@ public class GasolineraProbIABoard {
         //printInstanceInfo();
     }
 
-    public void setmaxdist(int h)
-    {
+    public void setmaxdist(int h) {
         DIST_MAX = h * 80;
+    }
+
+    public void setcostkm(int c) {
+        COST_KM = c;
     }
 
     //solució dolenta però serveix per generar un estat inicial rapid 
@@ -472,31 +475,45 @@ public class GasolineraProbIABoard {
         }
         System.out.println("=====================================================");
     }
-    public int distanciatotal()
-     {
+
+    public int distanciatotal() {
         int dist = 0;
-        for(int i = 0; i < solution.size();i++)
-        {
+        for (int i = 0; i < solution.size(); i++) {
             CamionsDistribucio c = solution.get(i);
             dist += c.dist_rec;
         }
         return dist;
-     }
-        public double percentatgepeticions()
-     {
-        double numpettotal = totalPeticions();
+    }
+
+    public double tempspendentmigpeticions()
+    {
+        double diespet = 0;
         double numpet = 0;
-        for(int i = 0; i < solution.size();i++)
-        {
+        for (int i = 0; i < solution.size(); i++) {
             CamionsDistribucio c = solution.get(i);
-            for(int j = 0; j < 2 * NUM_VIATGES; j++)
-            {
-                if(c.destinsx[j] != -1)
+            for (int j = 0; j < 2 * NUM_VIATGES; j++) {
+                if (c.destinsx[j] != -1) {
                     numpet++;
+                    diespet+= c.dies[j];
+                }
             }
         }
-        return numpet /numpettotal;
-     }
+        return diespet / numpet;
+    }
+
+    public double percentatgepeticions() {
+        double numpettotal = totalPeticions();
+        double numpet = 0;
+        for (int i = 0; i < solution.size(); i++) {
+            CamionsDistribucio c = solution.get(i);
+            for (int j = 0; j < 2 * NUM_VIATGES; j++) {
+                if (c.destinsx[j] != -1) {
+                    numpet++;
+                }
+            }
+        }
+        return numpet / numpettotal;
+    }
 
     public boolean is_goal() {
         return (false);

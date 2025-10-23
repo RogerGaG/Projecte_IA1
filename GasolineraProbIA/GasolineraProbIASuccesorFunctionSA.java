@@ -11,7 +11,7 @@ import java.util.Random;
 public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
 
     // Quants successors volem retornar per pas (SA n’escollirà 1)
-    private static final int BATCH_SUCC = 20;
+    private static final int BATCH_SUCC = 200;
     // Quants intents màxims per omplir el batch
     private static final int MAX_TRIES = 10000;
 
@@ -52,7 +52,7 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                     int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
                     if (nb.delete(i, a) && nb.insert(i, d, x, y, dies)) {
-                        succ.add(new Successor("SA: reinsercio " + i + ":" + a + "->" + i + ":" + d, nb));
+                        succ.add(new Successor("SA :swap_en_mateix_camio  " + i + ":" + a + "->" + i + ":" + d, nb));
                     }
                     break;
                 }
@@ -76,7 +76,7 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                     int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
                     if (nb.delete(i, a) && nb.insert(j, d, x, y, dies)) {
-                        succ.add(new Successor("SA: move " + i + ":" + a + " -> " + j + ":" + d, nb));
+                        succ.add(new Successor("SA: swap_en_diferent_camio " + i + ":" + a + " -> " + j + ":" + d, nb));
                     }
                     break;
                 }
@@ -103,12 +103,12 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                         }
                         GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                         if (nb.delete(j, s) && nb.insert(j, s, gx, gy, dies)) {
-                            succ.add(new Successor("SA: replace with unassigned Gas#" + gi + " at " + j + ":" + s, nb));
+                            succ.add(new Successor("SA: inserir_peticio_no_assignada Gas#" + gi + " at " + j + ":" + s, nb));
                         }
                     } else {
                         GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
                         if (nb.insert(j, d, gx, gy, dies)) {
-                            succ.add(new Successor("SA: insert unassigned Gas#" + gi + " -> " + j + ":" + d, nb));
+                            succ.add(new Successor("SA: reemplaçar_peticio_no_assignada Gas#" + gi + " -> " + j + ":" + d, nb));
                         }
                     }
                     break;

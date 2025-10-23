@@ -19,6 +19,24 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
         final int camions = b.solution.size();
         final int numdestins = GasolineraProbIABoard.NUM_VIATGES * 2;
 
+        //operador de delete, nomes utilitzat per l'experiment 6
+        for (int i = 0; i < camions; i++) {
+            CamionsDistribucio c = b.solution.get(i);
+            for (int a = numdestins-1; a >= 0; a--) {
+                if (c.destinsx[a] != -1) {
+                    GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
+                    if (nb.delete(i, a)) {
+                        succ.add(new Successor("delete " + i + ":" + a , nb));
+                        if (succ.size() >= MAX_SUCC) {
+                            return succ;
+                        }
+                    }
+                }
+
+            }
+
+        }
+
         // provem canviant d'ordre gasolineres del mateix camio
         for (int i = 0; i < camions; i++) {
             CamionsDistribucio ci = b.solution.get(i);
@@ -167,6 +185,7 @@ public class GasolineraProbIASuccesorFunctionHC implements SuccessorFunction {
             }
 
         }
+
         return succ;
     }
 
