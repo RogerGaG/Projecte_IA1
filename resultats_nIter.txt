@@ -1,0 +1,150 @@
+10 execucions amb Valor nIter: 1000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 1000: Heuristica final = 88564.0
+nIter = 1000: Heuristica final = 88372.0
+nIter = 1000: Heuristica final = 88496.0
+nIter = 1000: Heuristica final = 87976.0
+nIter = 1000: Heuristica final = 85564.0
+nIter = 1000: Heuristica final = 87800.0
+nIter = 1000: Heuristica final = 86764.0
+nIter = 1000: Heuristica final = 87476.0
+nIter = 1000: Heuristica final = 86496.0
+nIter = 1000: Heuristica final = 90408.0
+10 execucions amb Valor nIter: 2000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 2000: Heuristica final = 88424.0
+nIter = 2000: Heuristica final = 85112.0
+nIter = 2000: Heuristica final = 87400.0
+nIter = 2000: Heuristica final = 85776.0
+nIter = 2000: Heuristica final = 88000.0
+nIter = 2000: Heuristica final = 82520.0
+nIter = 2000: Heuristica final = 85212.0
+nIter = 2000: Heuristica final = 87760.0
+nIter = 2000: Heuristica final = 84716.0
+nIter = 2000: Heuristica final = 82152.0
+10 execucions amb Valor nIter: 3000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 3000: Heuristica final = 88884.0
+nIter = 3000: Heuristica final = 88344.0
+nIter = 3000: Heuristica final = 86572.0
+nIter = 3000: Heuristica final = 89508.0
+nIter = 3000: Heuristica final = 80784.0
+nIter = 3000: Heuristica final = 86820.0
+nIter = 3000: Heuristica final = 86644.0
+nIter = 3000: Heuristica final = 87764.0
+nIter = 3000: Heuristica final = 76644.0
+nIter = 3000: Heuristica final = 89880.0
+10 execucions amb Valor nIter: 4000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 4000: Heuristica final = 86152.0
+nIter = 4000: Heuristica final = 80760.0
+nIter = 4000: Heuristica final = 86852.0
+nIter = 4000: Heuristica final = 86604.0
+nIter = 4000: Heuristica final = 90004.0
+nIter = 4000: Heuristica final = 88956.0
+nIter = 4000: Heuristica final = 86776.0
+nIter = 4000: Heuristica final = 85296.0
+nIter = 4000: Heuristica final = 85628.0
+nIter = 4000: Heuristica final = 85576.0
+10 execucions amb Valor nIter: 5000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 5000: Heuristica final = 83760.0
+nIter = 5000: Heuristica final = 86852.0
+nIter = 5000: Heuristica final = 88256.0
+nIter = 5000: Heuristica final = 86544.0
+nIter = 5000: Heuristica final = 86436.0
+nIter = 5000: Heuristica final = 81316.0
+nIter = 5000: Heuristica final = 86300.0
+nIter = 5000: Heuristica final = 87960.0
+nIter = 5000: Heuristica final = 89572.0
+nIter = 5000: Heuristica final = 88152.0
+10 execucions amb Valor nIter: 6000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 6000: Heuristica final = 88260.0
+nIter = 6000: Heuristica final = 85336.0
+nIter = 6000: Heuristica final = 88720.0
+nIter = 6000: Heuristica final = 88932.0
+nIter = 6000: Heuristica final = 87724.0
+nIter = 6000: Heuristica final = 89440.0
+nIter = 6000: Heuristica final = 86856.0
+nIter = 6000: Heuristica final = 89868.0
+nIter = 6000: Heuristica final = 86692.0
+nIter = 6000: Heuristica final = 90756.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 7000: Heuristica final = 87180.0
+nIter = 7000: Heuristica final = 86508.0
+nIter = 7000: Heuristica final = 87384.0
+nIter = 7000: Heuristica final = 90256.0
+nIter = 7000: Heuristica final = 85396.0
+nIter = 7000: Heuristica final = 85908.0
+nIter = 7000: Heuristica final = 89328.0
+nIter = 7000: Heuristica final = 86996.0
+nIter = 7000: Heuristica final = 89712.0
+nIter = 7000: Heuristica final = 87768.0
+10 execucions amb Valor nIter: 8000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 8000: Heuristica final = 86916.0
+nIter = 8000: Heuristica final = 89480.0
+nIter = 8000: Heuristica final = 88552.0
+nIter = 8000: Heuristica final = 88400.0
+nIter = 8000: Heuristica final = 84984.0
+nIter = 8000: Heuristica final = 87608.0
+nIter = 8000: Heuristica final = 88644.0
+nIter = 8000: Heuristica final = 86388.0
+nIter = 8000: Heuristica final = 88272.0
+nIter = 8000: Heuristica final = 86464.0
+10 execucions amb Valor nIter: 9000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 9000: Heuristica final = 86988.0
+nIter = 9000: Heuristica final = 89784.0
+nIter = 9000: Heuristica final = 88812.0
+nIter = 9000: Heuristica final = 87660.0
+nIter = 9000: Heuristica final = 86924.0
+nIter = 9000: Heuristica final = 87692.0
+nIter = 9000: Heuristica final = 89304.0
+nIter = 9000: Heuristica final = 86788.0
+nIter = 9000: Heuristica final = 86136.0
+nIter = 9000: Heuristica final = 88788.0
+10 execucions amb Valor nIter: 10000
+10 execucions amb Valor iterBjT: 100
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+nIter = 10000: Heuristica final = 88944.0
+nIter = 10000: Heuristica final = 87588.0
+nIter = 10000: Heuristica final = 85780.0
+nIter = 10000: Heuristica final = 84736.0
+nIter = 10000: Heuristica final = 87708.0
+nIter = 10000: Heuristica final = 85528.0
+nIter = 10000: Heuristica final = 88832.0
+nIter = 10000: Heuristica final = 88088.0
+nIter = 10000: Heuristica final = 87836.0
+nIter = 10000: Heuristica final = 86340.0
+Valor promig amb nIter0 87791.6
+Valor promig amb nIter1 85707.2
+Valor promig amb nIter2 86184.4
+Valor promig amb nIter3 86260.4
+Valor promig amb nIter4 86514.8
+Valor promig amb nIter5 88258.4
+Valor promig amb nIter6 87643.6
+Valor promig amb nIter7 87570.8
+Valor promig amb nIter8 87887.6
+Valor promig amb nIter9 87138.0

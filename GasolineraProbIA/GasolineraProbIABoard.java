@@ -30,7 +30,7 @@ public class GasolineraProbIABoard {
     public static final int NUM_VIATGES = 5;
     public static final int TAMANY_M = 100;
     public static final int COST_KM = 2;
-    public static final int heuristictype = 3; //1 es ignorar els dies, 2 es nomes tenir en compte els seguents dies, 3 es la combinacio
+    public static final int heuristictype = 1; //1 es ignorar els dies, 2 es nomes tenir en compte els seguents dies, 3 es la combinacio
 
     static Gasolineras gasolineras;
     static CentrosDistribucion centrosdistrib;
@@ -333,8 +333,7 @@ public class GasolineraProbIABoard {
             int d = c.dies[s];
             double pct = (d == 0) ? 1.02 : (100.0 - Math.pow(2, d)) / 100.0;
             ingressos += 1000.0 * pct;
-        }
-
+        }        
         c.dist_rec = dist;
         c.earnings = (int) Math.round(ingressos - COST_KM * dist);
     }
@@ -419,7 +418,7 @@ public class GasolineraProbIABoard {
     }
 
     //Retorna el numero de peticions totals
-    private int totalPeticions() {
+    public int totalPeticions() {
         if (peticionsGasolineres == null) {
             return 0;
         }

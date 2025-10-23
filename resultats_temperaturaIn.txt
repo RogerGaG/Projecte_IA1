@@ -1,0 +1,150 @@
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 2
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 2: Heuristica final = 86936.0
+temperaturaIn = 2: Heuristica final = 84756.0
+temperaturaIn = 2: Heuristica final = 88280.0
+temperaturaIn = 2: Heuristica final = 83864.0
+temperaturaIn = 2: Heuristica final = 88460.0
+temperaturaIn = 2: Heuristica final = 88024.0
+temperaturaIn = 2: Heuristica final = 89608.0
+temperaturaIn = 2: Heuristica final = 85044.0
+temperaturaIn = 2: Heuristica final = 84832.0
+temperaturaIn = 2: Heuristica final = 88880.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 4
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 4: Heuristica final = 90132.0
+temperaturaIn = 4: Heuristica final = 89692.0
+temperaturaIn = 4: Heuristica final = 88868.0
+temperaturaIn = 4: Heuristica final = 87124.0
+temperaturaIn = 4: Heuristica final = 87540.0
+temperaturaIn = 4: Heuristica final = 83848.0
+temperaturaIn = 4: Heuristica final = 84560.0
+temperaturaIn = 4: Heuristica final = 87940.0
+temperaturaIn = 4: Heuristica final = 86952.0
+temperaturaIn = 4: Heuristica final = 83436.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 8
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 8: Heuristica final = 86172.0
+temperaturaIn = 8: Heuristica final = 88928.0
+temperaturaIn = 8: Heuristica final = 87224.0
+temperaturaIn = 8: Heuristica final = 87072.0
+temperaturaIn = 8: Heuristica final = 88972.0
+temperaturaIn = 8: Heuristica final = 89596.0
+temperaturaIn = 8: Heuristica final = 88360.0
+temperaturaIn = 8: Heuristica final = 86724.0
+temperaturaIn = 8: Heuristica final = 88052.0
+temperaturaIn = 8: Heuristica final = 81836.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 16
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 16: Heuristica final = 85884.0
+temperaturaIn = 16: Heuristica final = 86708.0
+temperaturaIn = 16: Heuristica final = 88368.0
+temperaturaIn = 16: Heuristica final = 88440.0
+temperaturaIn = 16: Heuristica final = 88920.0
+temperaturaIn = 16: Heuristica final = 85164.0
+temperaturaIn = 16: Heuristica final = 87680.0
+temperaturaIn = 16: Heuristica final = 88932.0
+temperaturaIn = 16: Heuristica final = 82372.0
+temperaturaIn = 16: Heuristica final = 86520.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 32
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 32: Heuristica final = 87436.0
+temperaturaIn = 32: Heuristica final = 87872.0
+temperaturaIn = 32: Heuristica final = 88548.0
+temperaturaIn = 32: Heuristica final = 86504.0
+temperaturaIn = 32: Heuristica final = 87640.0
+temperaturaIn = 32: Heuristica final = 89348.0
+temperaturaIn = 32: Heuristica final = 88216.0
+temperaturaIn = 32: Heuristica final = 88572.0
+temperaturaIn = 32: Heuristica final = 88140.0
+temperaturaIn = 32: Heuristica final = 89212.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 64
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 64: Heuristica final = 90084.0
+temperaturaIn = 64: Heuristica final = 87240.0
+temperaturaIn = 64: Heuristica final = 86696.0
+temperaturaIn = 64: Heuristica final = 89128.0
+temperaturaIn = 64: Heuristica final = 89740.0
+temperaturaIn = 64: Heuristica final = 87396.0
+temperaturaIn = 64: Heuristica final = 84144.0
+temperaturaIn = 64: Heuristica final = 88200.0
+temperaturaIn = 64: Heuristica final = 85880.0
+temperaturaIn = 64: Heuristica final = 88156.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 128
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 128: Heuristica final = 87804.0
+temperaturaIn = 128: Heuristica final = 83560.0
+temperaturaIn = 128: Heuristica final = 84396.0
+temperaturaIn = 128: Heuristica final = 88748.0
+temperaturaIn = 128: Heuristica final = 88220.0
+temperaturaIn = 128: Heuristica final = 84728.0
+temperaturaIn = 128: Heuristica final = 86852.0
+temperaturaIn = 128: Heuristica final = 80028.0
+temperaturaIn = 128: Heuristica final = 84020.0
+temperaturaIn = 128: Heuristica final = 84692.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 256
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 256: Heuristica final = 88124.0
+temperaturaIn = 256: Heuristica final = 87864.0
+temperaturaIn = 256: Heuristica final = 88212.0
+temperaturaIn = 256: Heuristica final = 85548.0
+temperaturaIn = 256: Heuristica final = 85440.0
+temperaturaIn = 256: Heuristica final = 88596.0
+temperaturaIn = 256: Heuristica final = 83724.0
+temperaturaIn = 256: Heuristica final = 86140.0
+temperaturaIn = 256: Heuristica final = 87696.0
+temperaturaIn = 256: Heuristica final = 88332.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 512
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 512: Heuristica final = 87684.0
+temperaturaIn = 512: Heuristica final = 87168.0
+temperaturaIn = 512: Heuristica final = 84888.0
+temperaturaIn = 512: Heuristica final = 88856.0
+temperaturaIn = 512: Heuristica final = 86240.0
+temperaturaIn = 512: Heuristica final = 88508.0
+temperaturaIn = 512: Heuristica final = 83576.0
+temperaturaIn = 512: Heuristica final = 86800.0
+temperaturaIn = 512: Heuristica final = 88204.0
+temperaturaIn = 512: Heuristica final = 88744.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 1024
+10 execucions amb Valor lbd: 0.01
+temperaturaIn = 1024: Heuristica final = 84716.0
+temperaturaIn = 1024: Heuristica final = 87904.0
+temperaturaIn = 1024: Heuristica final = 90652.0
+temperaturaIn = 1024: Heuristica final = 87468.0
+temperaturaIn = 1024: Heuristica final = 87492.0
+temperaturaIn = 1024: Heuristica final = 90408.0
+temperaturaIn = 1024: Heuristica final = 87572.0
+temperaturaIn = 1024: Heuristica final = 86188.0
+temperaturaIn = 1024: Heuristica final = 87988.0
+temperaturaIn = 1024: Heuristica final = 88328.0
+Valor promig amb temperaturaIn0 86868.4
+Valor promig amb temperaturaIn1 87009.2
+Valor promig amb temperaturaIn2 87293.6
+Valor promig amb temperaturaIn3 86898.8
+Valor promig amb temperaturaIn4 88148.8
+Valor promig amb temperaturaIn5 87666.4
+Valor promig amb temperaturaIn6 85304.8
+Valor promig amb temperaturaIn7 86967.6
+Valor promig amb temperaturaIn8 87066.8
+Valor promig amb temperaturaIn9 87871.6

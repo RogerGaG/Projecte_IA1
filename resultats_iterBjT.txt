@@ -1,0 +1,150 @@
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 10
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 10: Heuristica final = 88924.0
+iterBjT = 10: Heuristica final = 85264.0
+iterBjT = 10: Heuristica final = 89692.0
+iterBjT = 10: Heuristica final = 88524.0
+iterBjT = 10: Heuristica final = 86264.0
+iterBjT = 10: Heuristica final = 88264.0
+iterBjT = 10: Heuristica final = 86720.0
+iterBjT = 10: Heuristica final = 86060.0
+iterBjT = 10: Heuristica final = 90156.0
+iterBjT = 10: Heuristica final = 85900.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 20
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 20: Heuristica final = 88316.0
+iterBjT = 20: Heuristica final = 85112.0
+iterBjT = 20: Heuristica final = 88064.0
+iterBjT = 20: Heuristica final = 80980.0
+iterBjT = 20: Heuristica final = 88044.0
+iterBjT = 20: Heuristica final = 88596.0
+iterBjT = 20: Heuristica final = 88600.0
+iterBjT = 20: Heuristica final = 87480.0
+iterBjT = 20: Heuristica final = 88960.0
+iterBjT = 20: Heuristica final = 86260.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 40
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 40: Heuristica final = 82220.0
+iterBjT = 40: Heuristica final = 87620.0
+iterBjT = 40: Heuristica final = 86444.0
+iterBjT = 40: Heuristica final = 86752.0
+iterBjT = 40: Heuristica final = 86768.0
+iterBjT = 40: Heuristica final = 88428.0
+iterBjT = 40: Heuristica final = 88256.0
+iterBjT = 40: Heuristica final = 87080.0
+iterBjT = 40: Heuristica final = 88016.0
+iterBjT = 40: Heuristica final = 90164.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 80
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 80: Heuristica final = 88588.0
+iterBjT = 80: Heuristica final = 87360.0
+iterBjT = 80: Heuristica final = 88768.0
+iterBjT = 80: Heuristica final = 88236.0
+iterBjT = 80: Heuristica final = 90076.0
+iterBjT = 80: Heuristica final = 86660.0
+iterBjT = 80: Heuristica final = 88604.0
+iterBjT = 80: Heuristica final = 87388.0
+iterBjT = 80: Heuristica final = 85312.0
+iterBjT = 80: Heuristica final = 86448.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 160
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 160: Heuristica final = 88304.0
+iterBjT = 160: Heuristica final = 87332.0
+iterBjT = 160: Heuristica final = 86676.0
+iterBjT = 160: Heuristica final = 85652.0
+iterBjT = 160: Heuristica final = 87392.0
+iterBjT = 160: Heuristica final = 80700.0
+iterBjT = 160: Heuristica final = 87928.0
+iterBjT = 160: Heuristica final = 88300.0
+iterBjT = 160: Heuristica final = 86132.0
+iterBjT = 160: Heuristica final = 88432.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 320
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 320: Heuristica final = 85640.0
+iterBjT = 320: Heuristica final = 82884.0
+iterBjT = 320: Heuristica final = 88808.0
+iterBjT = 320: Heuristica final = 85212.0
+iterBjT = 320: Heuristica final = 90680.0
+iterBjT = 320: Heuristica final = 88392.0
+iterBjT = 320: Heuristica final = 86512.0
+iterBjT = 320: Heuristica final = 87800.0
+iterBjT = 320: Heuristica final = 90728.0
+iterBjT = 320: Heuristica final = 88644.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 640
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 640: Heuristica final = 87660.0
+iterBjT = 640: Heuristica final = 89292.0
+iterBjT = 640: Heuristica final = 79756.0
+iterBjT = 640: Heuristica final = 88664.0
+iterBjT = 640: Heuristica final = 83420.0
+iterBjT = 640: Heuristica final = 85308.0
+iterBjT = 640: Heuristica final = 86616.0
+iterBjT = 640: Heuristica final = 89572.0
+iterBjT = 640: Heuristica final = 88224.0
+iterBjT = 640: Heuristica final = 85332.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 1280
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 1280: Heuristica final = 85964.0
+iterBjT = 1280: Heuristica final = 88272.0
+iterBjT = 1280: Heuristica final = 87336.0
+iterBjT = 1280: Heuristica final = 89204.0
+iterBjT = 1280: Heuristica final = 87112.0
+iterBjT = 1280: Heuristica final = 86960.0
+iterBjT = 1280: Heuristica final = 86444.0
+iterBjT = 1280: Heuristica final = 88700.0
+iterBjT = 1280: Heuristica final = 84676.0
+iterBjT = 1280: Heuristica final = 89140.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 2560
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 2560: Heuristica final = 89432.0
+iterBjT = 2560: Heuristica final = 82948.0
+iterBjT = 2560: Heuristica final = 90176.0
+iterBjT = 2560: Heuristica final = 87280.0
+iterBjT = 2560: Heuristica final = 87248.0
+iterBjT = 2560: Heuristica final = 86104.0
+iterBjT = 2560: Heuristica final = 86168.0
+iterBjT = 2560: Heuristica final = 87488.0
+iterBjT = 2560: Heuristica final = 83332.0
+iterBjT = 2560: Heuristica final = 85964.0
+10 execucions amb Valor nIter: 7000
+10 execucions amb Valor iterBjT: 5120
+10 execucions amb Valor temperaturaIn: 5
+10 execucions amb Valor lbd: 0.01
+iterBjT = 5120: Heuristica final = 85744.0
+iterBjT = 5120: Heuristica final = 88648.0
+iterBjT = 5120: Heuristica final = 86640.0
+iterBjT = 5120: Heuristica final = 87660.0
+iterBjT = 5120: Heuristica final = 88288.0
+iterBjT = 5120: Heuristica final = 89484.0
+iterBjT = 5120: Heuristica final = 85656.0
+iterBjT = 5120: Heuristica final = 85992.0
+iterBjT = 5120: Heuristica final = 85280.0
+iterBjT = 5120: Heuristica final = 86252.0
+Valor promig amb iterBjT0 87576.8
+Valor promig amb iterBjT1 87041.2
+Valor promig amb iterBjT2 87174.8
+Valor promig amb iterBjT3 87744.0
+Valor promig amb iterBjT4 86684.8
+Valor promig amb iterBjT5 87530.0
+Valor promig amb iterBjT6 86384.4
+Valor promig amb iterBjT7 87380.8
+Valor promig amb iterBjT8 86614.0
+Valor promig amb iterBjT9 86964.4
