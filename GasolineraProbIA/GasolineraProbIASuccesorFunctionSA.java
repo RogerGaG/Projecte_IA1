@@ -85,7 +85,12 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     if (un == null) {
                         break;
                     }
+
                     int gi = un[0], gx = un[1], gy = un[2], dies = un[3];
+
+                    if (alreadyAssigned(b, gx, gy, dies)) {
+                       break; 
+                    }
 
                     int j = rnd.nextInt(T);
                     CamionsDistribucio cj = b.solution.get(j);
@@ -131,21 +136,21 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
         }
 
         // si per qualsevol motiu no s’ha generat res, caiem en un veí trivial (si es pot)
-        if (succ.isEmpty()) {
-            // petit intent segur
-            for (int i = 0; i < T && succ.isEmpty(); i++) {
-                CamionsDistribucio ci = b.solution.get(i);
-                int a = randomFilledSlot(ci, S);
-                int d = randomEmptySlotRespectAB(ci, S);
-                if (a != -1 && d != -1 && a != d) {
-                    GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
-                    int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
-                    if (nb.delete(i, a) && nb.insert(i, d, x, y, dies)) {
-                        succ.add(new Successor("SA: fallback reinsercio " + i + ":" + a + "->" + i + ":" + d, nb));
-                    }
-                }
-            }
-        }
+        // if (succ.isEmpty()) {
+        //     // petit intent segur
+        //     for (int i = 0; i < T && succ.isEmpty(); i++) {
+        //         CamionsDistribucio ci = b.solution.get(i);
+        //         int a = randomFilledSlot(ci, S);
+        //         int d = randomEmptySlotRespectAB(ci, S);
+        //         if (a != -1 && d != -1 && a != d) {
+        //             GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
+        //             int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
+        //             if (nb.delete(i, a) && nb.insert(i, d, x, y, dies)) {
+        //                 succ.add(new Successor("SA: fallback reinsercio " + i + ":" + a + "->" + i + ":" + d, nb));
+        //             }
+        //         }
+        //     }
+        // }
         return succ;
     }
 
@@ -266,5 +271,15 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
             }
         }
         return -1;
+    }
+    // retorna si la gosolinera (gx, gy) ja esta asignada a aquell dia
+    private static boolean alreadyAssigned(GasolineraProbIABoard b, int gx, int gy, int dies) {
+        for (CamionsDistribucio c: b.solution) {
+            for (int s = 0; s < GasolineraProbIABoard.NUM_VIATGES * 2; s++) {
+                if (c.destinsx[s] == gx && c.destinsy[s] == gy && c.dies[s] == dies)
+                return true;
+            }
+        }
+        return false;
     }
 }

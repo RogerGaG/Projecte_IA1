@@ -26,7 +26,7 @@ class DistXCentre implements Comparable<DistXCentre> {
 public class GasolineraProbIABoard {
 
     //Atributs: 
-    public static final int DIST_MAX = 640;
+    public static  int DIST_MAX = 640;
     public static final int NUM_VIATGES = 5;
     public static final int TAMANY_M = 100;
     public static final int COST_KM = 2;
@@ -79,6 +79,11 @@ public class GasolineraProbIABoard {
         }
         buildPeticionsFromLib();
         //printInstanceInfo();
+    }
+
+    public void setmaxdist(int h)
+    {
+        DIST_MAX = h * 80;
     }
 
     //solució dolenta però serveix per generar un estat inicial rapid 
@@ -467,6 +472,31 @@ public class GasolineraProbIABoard {
         }
         System.out.println("=====================================================");
     }
+    public int distanciatotal()
+     {
+        int dist = 0;
+        for(int i = 0; i < solution.size();i++)
+        {
+            CamionsDistribucio c = solution.get(i);
+            dist += c.dist_rec;
+        }
+        return dist;
+     }
+        public double percentatgepeticions()
+     {
+        double numpettotal = totalPeticions();
+        double numpet = 0;
+        for(int i = 0; i < solution.size();i++)
+        {
+            CamionsDistribucio c = solution.get(i);
+            for(int j = 0; j < 2 * NUM_VIATGES; j++)
+            {
+                if(c.destinsx[j] != -1)
+                    numpet++;
+            }
+        }
+        return numpet /numpettotal;
+     }
 
     public boolean is_goal() {
         return (false);
