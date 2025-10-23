@@ -38,10 +38,10 @@ public class Main {
         boolean useSimAnne = true; 
 
         //variables per el SA
-        int nIter = 7000; //nombre de iteracions totals
-        int iterBjT = 80; //nombre d'iteracions fins baixar la temperatura
+        int nIter = 8000; //nombre de iteracions totals
+        int iterBjT = 640; //nombre d'iteracions fins baixar la temperatura
         int temperaturaIn = 32; //temperatura inicial per SA 
-        double lbd = 0.5; //lambda, velocitat d'enfriament (quan més a prop de 1, més lent)
+        double lbd = 0.1; //lambda, velocitat d'enfriament (quan més a prop de 1, més lent)
         
         double[] valors = new double[10];
         //double[] valors_lbd = {1.0, 0.99, 0.95, 0.8, 0.5, 0.35, 0.2, 0.1, 0.01, 0.001}; 
@@ -53,17 +53,18 @@ public class Main {
             //System.out.println("10 execucions amb Valor iterBjT: " + (iterBjT));
             //System.out.println("10 execucions amb Valor temperaturaIn: " + (temperaturaIn));
             //System.out.println("10 execucions amb Valor lbd: " + (lbd));
-            GasolineraProbIABoard board_global = new GasolineraProbIABoard(gasolineres, centresdistrib, ncamionsxentre, seed);
+            System.out.println("10 execucions amb Valor centresdistrib: " + (centresdistrib));
 
             for (int j = 0; j < 10; j++) {
                 long startTime = System.currentTimeMillis();
-                GasolineraProbIABoard board = new GasolineraProbIABoard(board_global);
-                //board.genSolIniOrdenada();
-                board.genSolIniPerIndex(); //solucio inicial menys eficient //AGAFA AQUESTA PER FER-HO MES VISUAL PERO EL CORRECTE ES L'ALTRE
+                GasolineraProbIABoard board = new GasolineraProbIABoard(gasolineres, centresdistrib, ncamionsxentre, seed);
+                
+                board.genSolIniOrdenada();
+                //board.genSolIniPerIndex(); //solucio inicial menys eficient //AGAFA AQUESTA PER FER-HO MES VISUAL PERO EL CORRECTE ES L'ALTRE
 
                 //Print heruristic inicial
                 double iniheuristica = board.heuristic();
-                // System.out.println("Heuristica inicial = " + (-iniheuristica));
+                //System.out.println("Heuristica inicial = " + (-iniheuristica));
                 
                 Problem p;
                 Search alg;
@@ -73,15 +74,15 @@ public class Main {
                     new GasolineraProbIASuccesorFunctionSA(),
                     new GasolineraProbIAGoalTest(),
                     new GasolineraProbIAHeuristicFunction());
-                    alg = new HillClimbingSearch();
+                    //                                 iter , bjT  Tin lbd
+                    alg = new SimulatedAnnealingSearch(nIter, iterBjT, temperaturaIn, lbd);
                 }
                 else {
                     p = new Problem(board,
                     new GasolineraProbIASuccesorFunctionHC(),
                     new GasolineraProbIAGoalTest(),
                     new GasolineraProbIAHeuristicFunction()); 
-                    //                                 iter , bjT  Tin lbd
-                    alg = new SimulatedAnnealingSearch(nIter, iterBjT, temperaturaIn, lbd);
+                    alg = new HillClimbingSearch();
                 }
 
                 SearchAgent agent = new SearchAgent(p, alg);
@@ -93,7 +94,7 @@ public class Main {
                 //finalState.printSolutionInfoVerboseWithGasLinear();
                 double finheuristica = finalState.heuristic();
                 // System.out.println("Heuristica final = " + (-finheuristica));
-
+                //System.out.println(-finheuristica);
                 //System.out.println("nIter = " + (nIter) +  ": Heuristica final = " + (-finheuristica));
                 //System.out.println("iterBjT = " + (iterBjT) +  ": Heuristica final = " + (-finheuristica));
                 //System.out.println("temperaturaIn = " + (temperaturaIn) +  ": Heuristica final = " + (-finheuristica));
@@ -108,26 +109,25 @@ public class Main {
                 */
                 long estimatedTime = System.currentTimeMillis() - startTime;
                 valors[i] += estimatedTime; 
-                System.out.println("SA centres_distrib: " + (centresdistrib)); 
-                System.out.println("Temps = " + (estimatedTime));
+                //System.out.println("SA centres_distrib: " + (centresdistrib)); 
+                System.out.println((estimatedTime));
                 //finalState.printSolutionInfoVerboseWithGasLinear();
                 //valors[i] += (-finheuristica);
                 
             }
+            System.out.println(" ");
+            
             centresdistrib += 10; 
             valors[i] /= 10;
-            //nIter += 1000;
+            //nIter += 2000;
             //iterBjT *= 2;
             //temperaturaIn *= 2;
-            //if (i < 8) lbd = valors_lbd[i+1];   
+            //if (i < 9) lbd = valors_lbd[i+1];   
             
         }
         for (int i = 0; i < 10; i++) {
-            //System.out.println("Valor promig amb nIter" + (i) + " " + valors[i]);
-            //System.out.println("Valor promig amb iterBjT" + (i) + " " + valors[i]);
-            //System.out.println("Valor promig amb temperaturaIn" + (i) + " " + valors[i]);
-            //System.out.println("Valor promig amb lbd" + (valors_lbd[i]) + " " + valors[i]);
-            System.out.println("Valor promig temps amb centresdistrib" + (i) + " " + valors[i]);
+            System.out.println(" " + valors[i]);
+            //System.out.println("Valor promig temps amb centresdistrib" + (i) + " " + valors[i]);
 
         }
         
