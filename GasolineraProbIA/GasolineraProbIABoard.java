@@ -41,7 +41,7 @@ public class GasolineraProbIABoard {
     public List<CamionsDistribucio> solution;
     public List<List<Integer>> peticionsGasolineres;
 
-    //Creadora
+    //Creadores
     public GasolineraProbIABoard(GasolineraProbIABoard x) {
         gasolineras = x.gasolineras;
         centrosdistrib = x.centrosdistrib;
@@ -78,7 +78,6 @@ public class GasolineraProbIABoard {
             solution.add(new CamionsDistribucio(inix, iniy));
         }
         buildPeticionsFromLib();
-        //printInstanceInfo();
     }
 
     public void setmaxdist(int h) {
@@ -148,7 +147,6 @@ public class GasolineraProbIABoard {
                 }
             }
         }
-        //printSolutionInfoVerboseWithGasLinear();
     }
 
     public void genSolIniOrdenada() {
@@ -189,7 +187,6 @@ public class GasolineraProbIABoard {
                 }
             }
         }
-        //printSolutionInfoVerboseWithGasLinear();
     }
 
     public static int distanciaxy(int x1, int y1, int x2, int y2) {
@@ -335,7 +332,7 @@ public class GasolineraProbIABoard {
             }
         }
 
-        // ingressos segons c.dies[s]
+        // ingressos segons els dies pendents
         double ingressos = 0.0;
         for (int s = 0; s < c.destinsx.length; s++) {
             if (c.destinsx[s] == -1) {
@@ -555,7 +552,8 @@ public class GasolineraProbIABoard {
         return totalLoss;
     }
 
-    // retorna l'índex de gasolinera per coordenades 
+    // retorna l'índex de gasolinera per coordenades, pot equivocar-se si hi ha més d'una gasolinera en la mateixa posicio
+    //pero serveix per fer proves 
     private static int idxGasByXY(int x, int y) {
         for (int i = 0; i < gasolineras.size(); i++) {
             Gasolinera g = gasolineras.get(i);

@@ -10,15 +10,15 @@ import java.util.Random;
 
 public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
 
-    // Quants successors volem retornar per pas (SA n’escollirà 1)
+    // Numero de successors volem retornar per pas 
     private static final int BATCH_SUCC = 20;
-    // Quants intents màxims per omplir el batch
+    // Intents màxims per omplir el batch
     private static final int MAX_TRIES = 2000;
 
     private final Random rnd;
 
     public GasolineraProbIASuccesorFunctionSA() {
-        this.rnd = new Random(); // o passa-li una llavor si vols repetir experiments
+        this.rnd = new Random(); 
     }
 
     @Override
@@ -34,9 +34,10 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
         while (succ.size() < BATCH_SUCC && tries < MAX_TRIES) {
             tries++;
 
-            int op = rnd.nextInt(3); // 0: reinserció, 1: insert-unassigned, 2: swap, 3: move
+            int op = rnd.nextInt(3); 
             switch (op) {
-                case 0: { // reinserció intra-camió (delete+insert)
+                case 0: { 
+                    // swap_en_mateix_camio 
                     int i = rnd.nextInt(T);
                     CamionsDistribucio ci = b.solution.get(i);
                     int a = randomFilledSlot(ci, S);
@@ -56,7 +57,8 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     }
                     break;
                 }
-                case 1: { // inserir peticions no assignades
+                case 1: { 
+                    // inserir peticions no assignades
                     int[] un = pickRandomUnassigned(b);
                     if (un == null) {
                         break;
@@ -89,7 +91,8 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     }
                     break;
                 }
-                case 2: { // swap
+                case 2: { 
+                    // swap
                     int i = rnd.nextInt(T), j = rnd.nextInt(T);
                     CamionsDistribucio ci = b.solution.get(i);
                     CamionsDistribucio cj = b.solution.get(j);
@@ -108,7 +111,8 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     break;
                 }
                 /* 
-                case 3: { // move entre camions (delete+insert)
+                case 3: { 
+                // move entre camions (delete+insert)
                     int i = rnd.nextInt(T), j = rnd.nextInt(T);
                     if (i == j) {
                         break;
@@ -136,23 +140,6 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
             }
 
         }
-
-        // si per qualsevol motiu no s’ha generat res, caiem en un veí trivial (si es pot)
-        // if (succ.isEmpty()) {
-        //     // petit intent segur
-        //     for (int i = 0; i < T && succ.isEmpty(); i++) {
-        //         CamionsDistribucio ci = b.solution.get(i);
-        //         int a = randomFilledSlot(ci, S);
-        //         int d = randomEmptySlotRespectAB(ci, S);
-        //         if (a != -1 && d != -1 && a != d) {
-        //             GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
-        //             int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
-        //             if (nb.delete(i, a) && nb.insert(i, d, x, y, dies)) {
-        //                 succ.add(new Successor("SA: fallback reinsercio " + i + ":" + a + "->" + i + ":" + d, nb));
-        //             }
-        //         }
-        //     }
-        // }
         return succ;
     }
 
@@ -162,14 +149,12 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
     }
 
     private int randomFilledSlot(CamionsDistribucio c, int S) {
-        // prova uns quants intents
         for (int t = 0; t < 20; t++) {
             int s = rnd.nextInt(S);
             if (c.destinsx[s] != -1) {
                 return s;
             }
         }
-        // cerca lineal si falla
         for (int s = 0; s < S; s++) {
             if (c.destinsx[s] != -1) {
                 return s;
@@ -179,14 +164,12 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
     }
 
     private int randomEmptySlotRespectAB(CamionsDistribucio c, int S) {
-        // prova uns quants intents
         for (int t = 0; t < 20; t++) {
             int s = rnd.nextInt(S);
             if (c.destinsx[s] == -1 && respectsAB(c, s)) {
                 return s;
             }
         }
-        // cerca lineal si falla
         for (int s = 0; s < S; s++) {
             if (c.destinsx[s] == -1 && respectsAB(c, s)) {
                 return s;
@@ -201,8 +184,8 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
     }
 
     /**
-     * Tria una petició no assignada: compara #peticions de la llibreria amb les
-     * visites actuals per gasolinera i, si n’hi falten, en retorna (gi, x, y).
+    Tria una petició no assignada: compara #peticions de la llibreria amb les
+    visites actuals per gasolinera i, si n’hi falten, en retorna (gi, x, y).
      */
     private int[] pickRandomUnassigned(GasolineraProbIABoard b) {
         final int m = GasolineraProbIABoard.gasolineras.size();
@@ -211,8 +194,6 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
             ArrayList<Integer> p = GasolineraProbIABoard.gasolineras.get(i).getPeticiones();
             peticionsGasolineres.add(new ArrayList<>(p));
         }
-
-        // Comptar servides a partir de coordenades de la solució (primer match per (x,y))
         for (int i = 0; i < b.solution.size(); i++) {
             CamionsDistribucio c = b.solution.get(i);
             for (int s = 0; s < GasolineraProbIABoard.NUM_VIATGES * 2; s++) {
