@@ -30,7 +30,7 @@ public class GasolineraProbIABoard {
     public static final int NUM_VIATGES = 5;
     public static final int TAMANY_M = 100;
     public static int COST_KM = 2;
-    public static final int heuristictype = 1; //1 es ignorar els dies, 2 es nomes tenir en compte els seguents dies, 3 es la combinacio
+    public static int heuristictype = 3; //1 es ignorar els dies, 2 es nomes tenir en compte els seguents dies, 3 es la combinacio
 
     static Gasolineras gasolineras;
     static CentrosDistribucion centrosdistrib;
@@ -88,6 +88,9 @@ public class GasolineraProbIABoard {
     public void setcostkm(int c) {
         COST_KM = c;
     }
+    public void setheuristictype(int h) {
+        heuristictype = h; 
+    } 
 
     //solució dolenta però serveix per generar un estat inicial rapid 
     public void genSolIniPerIndex() {

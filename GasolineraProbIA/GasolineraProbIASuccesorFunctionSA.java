@@ -11,9 +11,9 @@ import java.util.Random;
 public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
 
     // Quants successors volem retornar per pas (SA n’escollirà 1)
-    private static final int BATCH_SUCC = 200;
+    private static final int BATCH_SUCC = 20;
     // Quants intents màxims per omplir el batch
-    private static final int MAX_TRIES = 10000;
+    private static final int MAX_TRIES = 2000;
 
     private final Random rnd;
 
@@ -34,7 +34,7 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
         while (succ.size() < BATCH_SUCC && tries < MAX_TRIES) {
             tries++;
 
-            int op = rnd.nextInt(4); // 0: reinserció, 1: move, 2: insert-unassigned, 3: swap
+            int op = rnd.nextInt(3); // 0: reinserció, 1: insert-unassigned, 2: swap, 3: move
             switch (op) {
                 case 0: { // reinserció intra-camió (delete+insert)
                     int i = rnd.nextInt(T);
@@ -56,31 +56,7 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     }
                     break;
                 }
-                case 1: { // move entre camions (delete+insert)
-                    int i = rnd.nextInt(T), j = rnd.nextInt(T);
-                    if (i == j) {
-                        break;
-                    }
-                    CamionsDistribucio ci = b.solution.get(i);
-                    CamionsDistribucio cj = b.solution.get(j);
-
-                    int a = randomFilledSlot(ci, S);
-                    if (a == -1) {
-                        break;
-                    }
-                    int d = randomEmptySlotRespectAB(cj, S);
-                    if (d == -1) {
-                        break;
-                    }
-
-                    GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
-                    int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
-                    if (nb.delete(i, a) && nb.insert(j, d, x, y, dies)) {
-                        succ.add(new Successor("SA: swap_en_diferent_camio " + i + ":" + a + " -> " + j + ":" + d, nb));
-                    }
-                    break;
-                }
-                case 2: { // inserir peticions no assignades
+                case 1: { // inserir peticions no assignades
                     int[] un = pickRandomUnassigned(b);
                     if (un == null) {
                         break;
@@ -113,7 +89,7 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     }
                     break;
                 }
-                case 3: { // swap
+                case 2: { // swap
                     int i = rnd.nextInt(T), j = rnd.nextInt(T);
                     CamionsDistribucio ci = b.solution.get(i);
                     CamionsDistribucio cj = b.solution.get(j);
@@ -131,6 +107,32 @@ public class GasolineraProbIASuccesorFunctionSA implements SuccessorFunction {
                     }
                     break;
                 }
+                /* 
+                case 3: { // move entre camions (delete+insert)
+                    int i = rnd.nextInt(T), j = rnd.nextInt(T);
+                    if (i == j) {
+                        break;
+                    }
+                    CamionsDistribucio ci = b.solution.get(i);
+                    CamionsDistribucio cj = b.solution.get(j);
+
+                    int a = randomFilledSlot(ci, S);
+                    if (a == -1) {
+                        break;
+                    }
+                    int d = randomEmptySlotRespectAB(cj, S);
+                    if (d == -1) {
+                        break;
+                    }
+
+                    GasolineraProbIABoard nb = new GasolineraProbIABoard(b);
+                    int x = ci.destinsx[a], y = ci.destinsy[a], dies = ci.dies[a];
+                    if (nb.delete(i, a) && nb.insert(j, d, x, y, dies)) {
+                        succ.add(new Successor("SA: swap_en_diferent_camio " + i + ":" + a + " -> " + j + ":" + d, nb));
+                    }
+                    break;
+                }
+                */
             }
 
         }
